@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wealth Signal | Wealth Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:19px 5%;background:#101c2e;border-bottom:1px solid #29384d;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:bold;color:#eab84c}
+.logo span{color:white}
+.status{font-size:11px;color:#70dba7}
+main{max-width:1050px;width:93%;margin:28px auto}
+h1{font-size:clamp(26px,5vw,38px);margin-bottom:10px}
+h1 span,h2.gold{color:#eab84c}
+p{color:#a9b7ca;line-height:1.6}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 18px}
+nav button{white-space:nowrap;background:#172438;color:#d5dfed;border:1px solid #34445b;padding:12px 15px;border-radius:8px;cursor:pointer}
+nav button.active{background:#eab84c;color:#101827;border-color:#eab84c;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+.card{background:#142136;border:1px solid #293b53;border-radius:13px;padding:20px;margin-bottom:16px}
+.card h2{margin-top:0;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field label{display:block;font-size:13px;color:#c4d0df;margin-bottom:7px}
+input,select,textarea{width:100%;background:#0b1728;color:white;border:1px solid #354760;border-radius:7px;padding:12px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{cursor:pointer}
+.primary{background:#eab84c;color:#101827;border:0;border-radius:8px;padding:14px 17px;font-weight:bold;width:100%;margin-top:15px}
+.secondary{background:#263a53;color:white;border:1px solid #405572;border-radius:7px;padding:10px 13px}
+.result{background:#0b1728;border:1px solid #354760;border-radius:9px;padding:15px;margin-top:15px;display:none}
+.result strong{color:#70dba7;font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#1b2b41;border-radius:9px;padding:15px}
+.stat small{display:block;color:#aab8ca;margin-bottom:8px}
+.stat strong{font-size:20px;color:#eab84c}
+.progress{height:10px;background:#26374e;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:#eab84c}
+.lesson{background:#1a2a40;padding:15px;border-radius:9px;margin:12px 0}
+.lesson h3{margin:0 0 8px}
+.lesson p{font-size:14px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #2a3a50}
+.task input{width:19px;height:19px;flex-shrink:0;accent-color:#eab84c}
+.task label{line-height:1.5;font-size:14px}
+.task.done label{text-decoration:line-through;color:#8291a6}
+.muted{font-size:12px;color:#91a1b7}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:11px 7px;border-bottom:1px solid #304158;text-align:left}
+th{color:#eab84c}
+footer{text-align:center;padding:30px;color:#8391a5;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.card{padding:16px}nav button{font-size:12px;padding:11px}}
+@media print{
+ body{background:white;color:#111}
+ header,nav,footer,.no-print{display:none!important}
+ main{width:100%;margin:0}
+ .page{display:none!important}
+ #academy{display:block!important}
+ .card,.lesson{background:white;color:#111;border:1px solid #ddd;break-inside:avoid}
+ p,.muted{color:#333}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">THE WEALTH <span>SIGNAL</span></div>
+ <div class="status">● YOUR PERSONAL WEALTH WORKSPACE</div>
+</header>
+
+<main>
+ <section>
+  <h1>Build Your <span>Financial Future.</span></h1>
+  <p>Your personal space to learn about wealth, develop better financial habits and plan your journey towards financial independence.</p>
+ </section>
+
+ <nav>
+  <button class="active" onclick="openPage('home',this)">Overview</button>
+  <button onclick="openPage('calculators',this)">Calculators</button>
+  <button onclick="openPage('academy',this)">Wealth Academy</button>
+  <button onclick="openPage('challenge',this)">30-Day Challenge</button>
+  <button onclick="openPage('savings',this)">Savings Tracker</button>
+  <button onclick="openPage('planner',this)">Monthly Planner</button>
+ </nav>
+
+ <!-- OVERVIEW -->
+ <section class="page active" id="home">
+  <div class="card">
+   <h2 class="gold">Welcome to your wealth journey</h2>
+   <p>Small financial decisions, repeated consistently, can help you build a stronger financial future.</p>
+   <div class="stats">
+    <div class="stat"><small>Challenge completed</small><strong id="homeChallenge">0/30</strong></div>
+    <div class="stat"><small>Savings progress</small><strong id="homeSavings">$0</strong></div>
+    <div class="stat"><small>Lessons completed</small><strong id="homeLessons">0/6</strong></div>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2>Your financial journey</h2>
+   <p>Complete lessons, follow the challenge and update your financial plan regularly.</p>
+   <div class="lesson">
+    <h3>01. Learn</h3>
+    <p>Explore the Wealth Academy and improve your financial knowledge.</p>
+    <button class="secondary" onclick="go('academy')">Explore lessons</button>
+   </div>
+   <div class="lesson">
+    <h3>02. Calculate</h3>
+    <p>Discover your wealth growth and financial independence targets.</p>
+    <button class="secondary" onclick="go('calculators')">Open calculators</button>
+   </div>
+   <div class="lesson">
+    <h3>03. Take action</h3>
+    <p>Set savings targets and start your 30-day wealth challenge.</p>
+    <button class="secondary" onclick="go('challenge')">Start challenge</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- CALCULATORS -->
+ <section class="page" id="calculators">
+  <div class="card">
+   <h2 class="gold">Wealth Growth Calculator</h2>
+   <p>Estimate how your investment could grow with compound interest and monthly contributions.</p>
+   <div class="grid">
+    <div class="field"><label>Starting investment</label><input id="initial" type="number" min="0" value="1000"></div>
+    <div class="field"><label>Monthly contribution</label><input id="monthly" type="number" min="0" value="100"></div>
+    <div class="field"><label>Annual return (%)</label><input id="rate" type="number" min="0" max="100" value="8"></div>
+    <div class="field"><label>Years invested</label><input id="years" type="number" min="1" max="100" value="20"></div>
+   </div>
+   <button class="primary" onclick="wealth()">Calculate wealth growth</button>
+   <div class="result" id="wr">
+    <div class="stats">
+     <div class="stat"><small>Projected value</small><strong id="wf"></strong></div>
+     <div class="stat"><small>Your contributions</small><strong id="wc"></strong></div>
+     <div class="stat"><small>Potential growth</small><strong id="wg"></strong></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2 class="gold">Passive Income Calculator</h2>
+   <p>Estimate the capital needed to generate your desired income at an assumed annual yield.</p>
+   <div class="grid">
+    <div class="field"><label>Desired monthly income</label><input id="income" type="number" min="1" value="2000"></div>
+    <div class="field"><label>Estimated annual yield (%)</label><input id="yield" type="number" min="0.1" max="100" value="5"></div>
+    <div class="field"><label>Current invested capital</label><input id="capital" type="number" min="0" value="5000"></div>
+   </div>
+   <button class="primary" onclick="passive()">Calculate passive income target</button>
+   <div class="result" id="pr">
+    <div class="stats">
+     <div class="stat"><small>Required capital</small><strong id="pc"></strong></div>
+     <div class="stat"><small>Annual income</small><strong id="pa"></strong></div>
+     <div class="stat"><small>Capital gap</small><strong id="pg"></strong></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2 class="gold">Financial Freedom Calculator</h2>
+   <p>Estimate the portfolio required to cover your living expenses using an illustrative withdrawal rate.</p>
+   <div class="grid">
+    <div class="field"><label>Monthly living expenses</label><input id="expenses" type="number" min="1" value="1500"></div>
+    <div class="field"><label>Current portfolio</label><input id="portfolio" type="number" min="0" value="10000"></div>
+    <div class="field"><label>Annual withdrawal rate (%)</label><input id="withdrawal" type="number" min="0.1" max="100" value="4"></div>
+    <div class="field"><label>Monthly savings</label><input id="saving" type="number" min="0" value="200"></div>
+   </div>
+   <button class="primary" onclick="freedom()">Calculate financial freedom</button>
+   <div class="result" id="fr">
+    <div class="stats">
+     <div class="stat"><small>Freedom number</small><strong id="fn"></strong></div>
+     <div class="stat"><small>Remaining gap</small><strong id="fg"></strong></div>
+     <div class="stat"><small>Monthly savings</small><strong id="fs"></strong></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- WEALTH ACADEMY -->
+ <section class="page" id="academy">
+  <div class="card">
+   <h2 class="gold">The Wealth Academy</h2>
+   <p>Six practical lessons to help you understand money, saving, investing and financial independence.</p>
+   <div id="lessons"></div>
+   <div class="progress"><span id="lessonBar"></span></div>
+   <p id="lessonCount" class="muted">0 of 6 lessons completed</p>
+   <button class="primary no-print" onclick="printGuide()">Download / Print Study Guide (PDF)</button>
+   <p class="muted">Choose Save as PDF in your browser's print options to save a copy.</p>
+  </div>
+ </section>
+
+ <!-- CHALLENGE -->
+ <section class="page" id="challenge">
+  <div class="card">
+   <h2 class="gold">Your 30-Day Wealth Challenge</h2>
+   <p>Complete one small financial task every day. Tick each task when you finish it.</p>
+   <div class="stats">
+    <div class="stat"><small>Completed days</small><strong id="challengeCount">0/30</strong></div>
+    <div class="stat"><small>Progress</small><strong id="challengePercent">0%</strong></div>
+    <div class="stat"><small>Days remaining</small><strong id="challengeRemaining">30</strong></div>
+   </div>
+   <div class="progress"><span id="challengeBar"></span></div>
+   <div id="tasks"></div>
+   <button class="secondary" onclick="resetChallenge()">Reset challenge progress</button>
+  </div>
+ </section>
+
+ <!-- SAVINGS -->
+ <section class="page" id="savings">
+  <div class="card">
+   <h2 class="gold">Savings Goal Tracker</h2>
+   <p>Choose a target, record deposits and monitor how close you are to reaching your goal.</p>
+   <div class="grid">
+    <div class="field"><label>What are you saving for?</label><input id="goalName" placeholder="e.g. Emergency fund"></div>
+    <div class="field"><label>Target amount ($)</label><input id="goalTarget" type="number" min="1" value="1000"></div>
+    <div class="field"><label>Current savings ($)</label><input id="goalCurrent" type="number" min="0" value="0"></div>
+   </div>
+   <button class="primary" onclick="saveGoal()">Save my savings goal</button>
+  </div>
+  <div class="card">
+   <h2>Your savings progress</h2>
+   <h3 id="goalTitle">My savings goal</h3>
+   <div class="stats">
+    <div class="stat"><small>Target</small><strong id="targetDisplay">$0</strong></div>
+    <div class="stat"><small>Saved</small><strong id="savedDisplay">$0</strong></div>
+    <div class="stat"><small>Remaining</small><strong id="remainingDisplay">$0</strong></div>
+   </div>
+   <div class="progress"><span id="savingsBar"></span></div>
+   <p id="savingsPercent">0% completed</p>
+   <div class="field"><label>Add a new deposit ($)</label><input id="deposit" type="number" min="0.01" placeholder="Enter deposit amount"></div>
+   <button class="primary" onclick="addDeposit()">Record deposit</button>
+   <h3>Deposit history</h3>
+   <div id="depositHistory" class="muted">No deposits recorded yet.</div>
+  </div>
+ </section>
+
+ <!-- MONTHLY PLANNER -->
+ <section class="page" id="planner">
+  <div class="card">
+   <h2 class="gold">Monthly Financial Planner</h2>
+   <p>Plan your income, expenses, savings and investments for the month.</p>
+   <div class="grid">
+    <div class="field"><label>Month</label><input id="planMonth" type="month"></div>
+    <div class="field"><label>Monthly income ($)</label><input id="planIncome" type="number" min="0" value="1000"></div>
+    <div class="field"><label>Housing and bills ($)</label><input id="housing" type="number" min="0" value="300"></div>
+    <div class="field"><label>Food and groceries ($)</label><input id="food" type="number" min="0" value="150"></div>
+    <div class="field"><label>Transport ($)</label><input id="transport" type="number" min="0" value="80"></div>
+    <div class="field"><label>Other expenses ($)</label><input id="other" type="number" min="0" value="70"></div>
+    <div class="field"><label>Savings target ($)</label><input id="planSavings" type="number" min="0" value="200"></div>
+    <div class="field"><label>Investment target ($)</label><input id="planInvestment" type="number" min="0" value="100"></div>
+   </div>
+   <button class="primary" onclick="calculatePlan()">Calculate monthly budget</button>
+   <div class="result" id="planResult">
+    <h3>Monthly budget summary</h3>
+    <div class="stats">
+     <div class="stat"><small>Total expenses</small><strong id="totalExpenses"></strong></div>
+     <div class="stat"><small>Savings + investments</small><strong id="totalSaving"></strong></div>
+     <div class="stat"><small>Money remaining</small><strong id="leftover"></strong></div>
+    </div>
+    <p id="budgetMessage"></p>
+   </div>
+   <button class="secondary" onclick="savePlan()">Save this monthly plan</button>
+   <button class="secondary" onclick="loadPlan()">Load saved plan</button>
+   <button class="secondary" onclick="printPlan()">Print / Save monthly plan as PDF</button>
+  </div>
+ </section>
+</main>
+
+<footer>
+ THE WEALTH SIGNAL · Learn. Plan. Build. Grow.
+ <br><br>Educational tools only. Not financial advice.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const read = id => {
+ const v = Number($(id).value);
+ if(!Number.isFinite(v) || v < 0) throw Error('Please enter valid non-negative numbers.');
+ return v;
+};
+const put = (id,v) => $(id).textContent=v;
+const store = (key,value) => localStorage.setItem('ws_'+key,JSON.stringify(value));
+const retrieve = key => {
+ try{return JSON.parse(localStorage.getItem('ws_'+key));}
+ catch(e){return null;}
+};
+
+function openPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ $(id).classList.add('active');
+ if(button)button.classList.add('active');
+}
+function go(id){
+ const buttons=[...document.querySelectorAll('nav button')];
+ openPage(id,buttons.find(b=>b.textContent.toLowerCase().includes(id==='home'?'overview':id))||null);
+}
+function show(id){$(id).style.display='block';}
+
+function wealth(){
+ try{
+  const a=read('initial'),m=read('monthly'),r=read('rate')/100,y=read('years');
+  if(y<1||y>100||r>1)throw Error('Years must be 1–100 and return 0–100%.');
+  const n=y*12,rate=Math.pow(1+r,1/12)-1;
+  const total=a*Math.pow(1+rate,n)+(rate===0?m*n:m*(Math.pow(1+rate,n)-1)/rate);
+  const paid=a+m*n;
+  put('wf',money(total));put('wc',money(paid));put('wg',money(total-paid));show('wr');
+ }catch(e){alert(e.message);}
+}
+function passive(){
+ try{
+  const i=read('income'),r=read('yield')/100,c=read('capital');
+  if(i<=0||r<=0||r>1)throw Error('Enter a positive income and yield up to 100%.');
+  const target=i*12/r;
+  put('pc',money(target));put('pa',money(i*12));put('pg',money(Math.max(0,target-c)));show('pr');
+ }catch(e){alert(e.message);}
+}
+function freedom(){
+ try{
+  const e=read('expenses'),p=read('portfolio'),r=read('withdrawal')/100,s=read('saving');
+  if(e<=0||r<=0||r>1)throw Error('Enter positive expenses and a withdrawal rate up to 100%.');
+  put('fn',money(e*12/r));put('fg',money(Math.max(0,e*12/r-p)));put('fs',money(s));show('fr');
+ }catch(e){alert(e.message);}
+}
+
+// WEALTH ACADEMY
+const lessonData=[
+ ['Understand Your Money','Start by understanding where your money comes from and where it goes. Track your income, spending and debts. A simple budget helps you identify financial habits that need attention.','Action: Write down every source of income and your regular monthly expenses.'],
+ ['The Power of Saving','Saving creates financial security. An emergency fund can help you handle unexpected expenses without relying on expensive debt. Start with a realistic target and build consistently.','Action: Set a first emergency savings milestone.'],
+ ['Understanding Compound Interest','Compound growth happens when returns are reinvested and can themselves generate returns. Time and consistency matter. Actual investment returns are uncertain and may be negative.','Action: Use the wealth growth calculator to test different assumptions.'],
+ ['Learn About Investing','Investing involves risk. Learn about diversification, fees, time horizons and the difference between risk and expected return before choosing an investment.','Action: Research the difference between shares, bonds and cash savings.'],
+ ['Building Additional Income','Additional income can come from skills, services, businesses or investments. Focus on delivering real value and avoid schemes promising guaranteed fast wealth.','Action: List three skills you could use to earn additional income.'],
+ ['Create Your Financial Freedom Plan','Financial independence means building resources that can support your lifestyle. Your target depends on expenses, inflation, taxes, returns and personal circumstances. Review your plan regularly.','Action: Calculate your freedom number and choose one achievable next step.']
+];
+function renderLessons(){
+ const completed=retrieve('lessons')||[];
+ $('lessons').innerHTML=lessonData.map((l,i)=>`
+ <div class="lesson">
+ <h3>${String(i+1).padStart(2,'0')}. ${l[0]}</h3>
+ <p>${l[1]}</p>
+ <p><b>${l[2]}</b></p>
+ <button class="secondary" onclick="completeLesson(${i})">${completed.includes(i)?'✓ Completed':'Mark lesson complete'}</button>
+ </div>`).join('');
+ updateLessons();
+}
+function completeLesson(i){
+ let a=retrieve('lessons')||[];
+ a=a.includes(i)?a.filter(x=>x!==i):[...a,i];
+ store('lessons',a);renderLessons();updateHome();
+}
+function updateLessons(){
+ const a=retrieve('lessons')||[];
+ put('lessonCount',`${a.length} of 6 lessons completed`);
+ $('lessonBar').style.width=(a.length/6*100)+'%';
+}
+function printGuide(){
+ openPage('academy',document.querySelectorAll('nav button')[2]);
+ window.print();
+}
+
+// 30-DAY CHALLENGE
+const challenges=[
+'Write down your financial goals.',
+'Track everything you spend today.',
+'Create a simple monthly budget.',
+'Identify one unnecessary expense.',
+'Learn what an emergency fund is.',
+'Set your first savings target.',
+'Review your subscriptions and recurring payments.',
+'Learn the difference between needs and wants.',
+'Research one way to increase your income.',
+'Calculate your monthly expenses.',
+'Read about compound interest.',
+'Explore the importance of diversification.',
+'Review any outstanding debts.',
+'Create a debt repayment priority list.',
+'Save a small amount towards your goal.',
+'Identify a skill you could monetise.',
+'Research how investment fees work.',
+'Review your spending from the last two weeks.',
+'Create a realistic savings routine.',
+'Learn about inflation and purchasing power.',
+'Calculate your passive income target.',
+'Find one way to reduce a regular bill.',
+'Explore a new learning resource about money.',
+'Review your financial goals.',
+'Write down three potential income opportunities.',
+'Check your savings progress.',
+'Create a plan for next month.',
+'Learn about financial scams and warning signs.',
+'Calculate your financial freedom number.',
+'Write your next 90-day financial action plan.'
+];
+function renderTasks(){
+ const done=retrieve('challeng
